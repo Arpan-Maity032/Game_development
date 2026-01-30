@@ -7,7 +7,7 @@ class TicTacToe{
         char currentPlayer;
     public:
         TicTacToe(){
-            currentPlayer = '*';
+            currentPlayer = 'X';
             initialize();
         }
 
@@ -20,19 +20,29 @@ class TicTacToe{
         }
 
         void drawtable(){
-            cout<<"Tic Tac Toe game............";
-            cout<<"/n";
+            
+            cout<<"\n";
             for(int i=0;i<3;i++){
                 for(int j=0;j<3;j++){
                     cout<<" "<<board[i][j]<<" ";
                     if(j<2)cout<<"|";
                 }
-                cout<<"/n";
-                if(i<2)cout<<"---+---+---";
+                cout<<"\n";
+                if(i<2)cout<<"---+---+---\n";
             }
+            cout<<'\n';
         }
         bool makemove(int row,int col){
-            
+            if(row<0 && col <0 && row>2 && col>2){
+                cout<<"invalid move"<<endl;
+                return false;
+            }
+            if(board[row][col] != ' '){
+                cout<<"cell already occupied";
+                return false;
+            }
+            board[row][col] = currentPlayer;
+            return true;
         }
 
 
@@ -66,4 +76,37 @@ class TicTacToe{
             }
             return true;
         }
+
+        void switchPlayer(){
+            currentPlayer = (currentPlayer=='X') ? 'O' : 'X';
+        }
+
+        void playGame(){
+            int row,col;
+            while(true){
+                drawtable();
+                cout<<"player "<<currentPlayer<<", give next move (0,2)";
+                cin>>row>>col;
+                if(!makemove(row,col)){
+                    continue;
+                }
+
+                if(checkwin()){
+                    drawtable();
+                    cout<<"player "<<currentPlayer<<", win the game";
+                    break;
+                }
+                if(checkdraw()){
+                    drawtable();
+                    cout << "🤝 It's a draw!\n";
+                    break;
+                }
+                switchPlayer();
+            }
+        }
 };
+int main(){
+    TicTacToe obj;
+    obj.playGame();
+    return 0;
+}
